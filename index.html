@@ -425,7 +425,7 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
 @media (min-width:960px) and (min-height:560px){
   .wrap{max-width:1120px}
   main{padding-block:6px 78px}
-  section.step{gap:10px}
+  section.step{gap:14px}
   .stephead .num{font-size:2.2rem}
   .stephead h2{font-size:1.3rem}
   .ticket .t-main{grid-template-columns:auto 1fr;align-items:center;column-gap:28px;padding:4px 14px}
@@ -438,18 +438,19 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
   .t-toggle{min-height:28px}
   header.top .wrap{padding-block:4px}
   .deck{margin-bottom:14px}
-  .card{padding:14px 20px;gap:8px}
-  .rulecard{padding-block:14px}
+  .card{padding:clamp(14px,3.2vh,26px) 34px;gap:clamp(8px,1.8vh,14px)}
+  .rulecard{padding-block:24px}
   .slide.g5{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
   .g5-rules{gap:6px}
-  @media (max-height:760px){.g5 .chat-log{min-height:60px}.g5-chat .lead{display:none}.g5-rules .rule{padding:3px 10px}.g5-rules h3{font-size:1rem}.g5-rules .eyebrow{display:none}.g5-rules .rule span span{font-size:.8rem;line-height:1.4}}
+  @media (max-height:790px){.slide.g5,.slide.card:has(#i-name){padding-block:12px}.slide.card:has(#i-name){row-gap:2px}.slide.card:has(#i-name) .lead,.slide.card:has(#i-name)>p{font-size:.85rem;line-height:1.4}.g5 .chat-log{min-height:60px}.g5-chat .lead{display:none}.g5-rules .rule{padding:3px 10px}.g5-rules h3{font-size:1rem}.g5-rules .eyebrow{display:none}.g5-rules .rule span span{font-size:.8rem;line-height:1.4}}
   .g5-rules .rule{padding:6px 12px;gap:8px}
   .g5-rules .rule span span{font-size:.85rem;line-height:1.5;display:block}
   .lead{font-size:.95rem}
   body{line-height:1.65}
   /* 画像は画面の高さに収まる大きさにする */
-  .slide.multi{grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:22px;align-items:start}
-  .multi>.col+.col{border-top:0;padding-top:0;border-left:1.5px solid var(--line);padding-left:22px}
+  .slide.multi{grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:36px;align-items:start}
+  .multi>.col{gap:16px}
+  .multi>.col+.col{border-top:0;padding-top:0;border-left:1.5px solid var(--line);padding-left:36px}
   figure.sub{margin:0;display:grid;justify-items:center;gap:6px}
   figure.sub img{width:auto;max-width:100%;max-height:calc(100vh - 360px);object-fit:contain;border-radius:16px}
   figure.slide{margin:0;display:grid;justify-items:center;gap:6px}
@@ -463,7 +464,7 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
   .shots{display:flex;gap:10px;align-items:flex-start;justify-content:flex-start}
   .shots img,.shots img:first-child{width:auto;max-width:48%;max-height:calc(100vh - 480px);object-fit:contain}
   .mentors{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-  .dir-list{max-height:calc(100vh - 500px);overflow:auto}
+  .dir-list{max-height:calc(100vh - 570px);min-height:180px;overflow:auto}
   .chat-log{min-height:clamp(100px,calc(100vh - 660px),140px)}
   /* 自己紹介フォームは左右に並べる */
   .slide.card:has(#i-name){grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
@@ -471,12 +472,16 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
   .slide.card:has(#i-name)>.grid2,.slide.card:has(#i-name)>.field{grid-column:1}
   .slide.card:has(#i-name)>.dmsg{grid-column:2;grid-row:4/span 2}
   .slide.card:has(#i-name)>div:last-child{grid-column:2}
+  .slide.card:has(#i-name){row-gap:8px}
   .slide.card:has(#i-name) .field{gap:3px;font-size:.88rem}
   .slide.card:has(#i-name) input,.slide.card:has(#i-name) select,.slide.card:has(#i-name) textarea{min-height:36px;padding:6px 12px}
   .slide.card:has(#i-name) textarea{min-height:0}
   .slide.card:has(#i-name) .grid2{gap:8px 14px}
   /* 完了画面は2列 */
-  .step[data-name="完了"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
+  .step[data-name="完了"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;row-gap:10px;align-items:start}
+  .step[data-name="完了"] .card{padding:16px 26px;gap:8px}
+  .step[data-name="完了"] .passport{padding:16px 22px;gap:10px}
+  .step[data-name="完了"] #departBtn{min-height:52px!important}
   .step[data-name="完了"]>:first-child{grid-column:1/-1}
   .step[data-name="完了"]>.passport,.step[data-name="完了"]>#departBtn{grid-column:1}
   .step[data-name="完了"]>#rankCard,.step[data-name="完了"]>.card:last-child{grid-column:2}
@@ -1525,7 +1530,7 @@ mergeSlides(1, [[0],[1]]);                 // ゲート1: 運営2人 + メンタ
 mergeSlides(2, [[2],[3]]);                 // ゲート2: クイズ2問
 mergeSlides(2, [[0],[1]]);                 // ゲート2: ミッション + 3つの理念
 mergeSlides(3, [[0],[1],[2]]);             // ゲート3: 3つのPART
-mergeSlides(4, [[2],[3,4]]);               // ゲート4: チャンネルの種類 + チャンネルクイズ
+mergeSlides(4, [[3],[4]]);                 // ゲート4: チャンネルクイズ2問（チャンネルの種類は別カード）
 mergeSlides(6, QUIZ.map((_,k)=> [k]));     // ゲート6: 確認クイズ全問
 buildDecks();
 showMiles(false);
