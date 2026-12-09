@@ -770,19 +770,6 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
 
 </main>
 
-<div class="clear" id="clear" hidden role="dialog" aria-live="assertive">
-  <div class="clear-inner">
-    <div class="clear-fly" aria-hidden="true">
-      <svg class="clear-route" viewBox="0 0 300 90"><path d="M10 75 Q150 -15 290 75"/></svg>
-      <span class="clear-plane"><span><i data-lucide="plane"></i></span></span>
-    </div>
-    <p class="clear-gate" id="clearGate">GATE 01</p>
-    <p class="clear-word" id="clearWord">CLEAR!</p>
-    <p class="clear-miles" id="clearMiles"></p>
-    <p class="clear-next" id="clearNext"></p>
-    <p class="clear-skip">タップでつぎへ</p>
-  </div>
-</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="lightbox" id="lightbox" hidden><img alt=""><button type="button" class="lb-close" aria-label="閉じる">×</button></div>
 <div class="actionbar"><div class="wrap">
@@ -1026,19 +1013,8 @@ function rankOf(){
 }
 
 /* ---------- gate clear overlay ---------- */
-function showClear(from, to, done){
-  if(reduceMotion()){ done(); return; }
-  const o = $("clear"), gained = state.miles - state.gateMiles;
-  $("clearGate").textContent = from===0 ? "CHECK-IN COMPLETE" : from===LAST ? "GATE 06 · ALL GATES" : `GATE 0${from}`;
-  $("clearWord").textContent = from===0 ? "TAKE OFF!" : "CLEAR!";
-  $("clearMiles").textContent = gained>0 ? `+${gained.toLocaleString()} MILES` : "";
-  $("clearNext").textContent = to===7 ? "NEXT ▶ FINAL GATE Discord IDを送る" : `NEXT ▶ GATE 0${to}  ${steps[to].dataset.name}`;
-  o.classList.remove("out"); o.hidden = false; icons(); Sound.clear();
-  setTimeout(()=> burst(1, {x:.5, y:.45}), 500);
-  let closed = false;
-  const close = ()=>{ if(closed) return; closed = true; clearTimeout(t); o.classList.add("out"); setTimeout(()=>{ o.hidden = true; done(); }, 300); };
-  const t = setTimeout(close, 2600); o.onclick = close;
-}
+// ゲートを抜けるたびの全画面演出は廃止。そのまま次のゲートへ進む。
+function showClear(from, to, done){ done(); }
 
 /* ---------- navigation: gates (steps) → cards (.slide) ---------- */
 const steps = [...document.querySelectorAll("section.step")];
