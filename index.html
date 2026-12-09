@@ -412,6 +412,60 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
   .approved{opacity:.95}
   .sky-plane{display:none}
 }
+
+/* ---------- パソコン(広い画面)用: スクロールせず1画面に収める ---------- */
+@media (min-width:960px) and (min-height:560px){
+  .wrap{max-width:1120px}
+  main{padding-block:6px 78px}
+  section.step{gap:10px}
+  .stephead .num{font-size:2.2rem}
+  .stephead h2{font-size:1.3rem}
+  .ticket .t-main{grid-template-columns:auto 1fr;align-items:center;column-gap:28px;padding:4px 14px}
+  .t-fields{grid-template-columns:repeat(4,auto);justify-content:start;gap:4px 28px}
+  .ticket::before,.ticket::after{display:none}
+  .t-stub{width:auto;padding:4px 18px}
+  .t-stub>div{display:flex;gap:10px;align-items:center}
+  .t-stub b{font-size:1.1rem}
+  .t-fields{margin:0}
+  .t-toggle{min-height:28px}
+  header.top .wrap{padding-block:4px}
+  .deck{margin-bottom:14px}
+  .card{padding:14px 20px;gap:8px}
+  .rulecard{padding-block:14px}
+  .lead{font-size:.95rem}
+  body{line-height:1.65}
+  /* 画像は画面の高さに収まる大きさにする */
+  figure.slide{margin:0;display:grid;justify-items:center;gap:6px}
+  figure.slide img{width:auto;max-width:100%;max-height:calc(100vh - 390px);object-fit:contain;border-radius:16px}
+  .hot{width:fit-content;max-width:100%;justify-self:start}
+  .hot img{width:auto;max-width:100%;max-height:calc(100vh - 430px)}
+  .slide[data-gate="hot"]{grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-content:start}
+  .slide[data-gate="hot"]>.hot{grid-column:2;grid-row:1/span 4;justify-self:end}
+  .slide[data-gate="hot"]>:not(.hot){grid-column:1}
+  .shots{display:flex;gap:10px;align-items:flex-start;justify-content:flex-start}
+  .shots img,.shots img:first-child{width:auto;max-width:48%;max-height:calc(100vh - 480px);object-fit:contain}
+  .mentors{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dir-list{max-height:calc(100vh - 500px);overflow:auto}
+  .chat-log{min-height:clamp(100px,calc(100vh - 660px),140px)}
+  /* 自己紹介フォームは左右に並べる */
+  .slide.card:has(#i-name){grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
+  .slide.card:has(#i-name)>p,.slide.card:has(#i-name)>h3{grid-column:1/-1}
+  .slide.card:has(#i-name)>.grid2,.slide.card:has(#i-name)>.field{grid-column:1}
+  .slide.card:has(#i-name)>.dmsg{grid-column:2;grid-row:4/span 2}
+  .slide.card:has(#i-name)>div:last-child{grid-column:2}
+  .slide.card:has(#i-name) .field{gap:3px;font-size:.88rem}
+  .slide.card:has(#i-name) input,.slide.card:has(#i-name) select,.slide.card:has(#i-name) textarea{min-height:36px;padding:6px 12px}
+  .slide.card:has(#i-name) textarea{min-height:0}
+  .slide.card:has(#i-name) .grid2{gap:8px 14px}
+  /* 完了画面は2列 */
+  .step[data-name="完了"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
+  .step[data-name="完了"]>:first-child{grid-column:1/-1}
+  .step[data-name="完了"]>.passport,.step[data-name="完了"]>#departBtn{grid-column:1}
+  .step[data-name="完了"]>#rankCard,.step[data-name="完了"]>#matchDone,.step[data-name="完了"]>.card:last-child{grid-column:2}
+  .step[data-name="完了"]>#rankCard{grid-row:2}
+  .step[data-name="完了"]>.passport{grid-row:2/span 2}
+  .step[data-name="完了"]>.card:last-child{grid-row:3/span 2}
+}
 </style>
 </head>
 <body>
