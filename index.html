@@ -255,10 +255,10 @@ section.step:not([hidden]) .timeline li{animation:rise .5s both;animation-delay:
 .spot.right{border-style:solid;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent);animation:none}
 .spot.wrong{border-style:solid;border-color:var(--ng);animation:shake .4s}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}50%{box-shadow:0 0 0 8px transparent}}
-.seg{display:inline-grid;grid-auto-flow:column;background:var(--mist);border-radius:999px;padding:4px;gap:4px;justify-self:start}
-.seg button{border:0;background:transparent;color:var(--brand-deep);border-radius:999px;min-height:40px;padding:0 14px;font-weight:700}
-.seg button[aria-pressed="true"]{background:var(--card);box-shadow:0 2px 6px -2px var(--glow)}
-.compare figure{display:grid;gap:8px;justify-items:start;animation:fadein .45s ease both}
+.compare{display:grid;gap:16px}
+.compare figure{margin:0;display:grid;gap:8px;justify-items:start;align-content:start}
+.cmp-label{font-weight:700;font-size:.9rem;color:var(--brand-deep);background:var(--mist);border-radius:999px;padding:2px 14px}
+.cmp.after .cmp-label{background:var(--accent);color:#fff}
 @keyframes fadein{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 .shots{display:grid;gap:8px;width:100%}
 .shots img{display:block;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
@@ -442,6 +442,7 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
   .slide[data-gate="hot"]{grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-content:start}
   .slide[data-gate="hot"]>.hot{grid-column:2;grid-row:1/span 4;justify-self:end}
   .slide[data-gate="hot"]>:not(.hot){grid-column:1}
+  .compare{grid-template-columns:1fr 1fr;gap:24px}
   .shots{display:flex;gap:10px;align-items:flex-start;justify-content:flex-start}
   .shots img,.shots img:first-child{width:auto;max-width:48%;max-height:calc(100vh - 480px);object-fit:contain}
   .mentors{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
@@ -638,14 +639,13 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
     </div>
     <p class="feedback" id="hotMsg" aria-live="polite"></p>
   </div>
-  <div class="slide card" data-gate="campus">
+  <div class="slide card">
     <h3>オリエンテーションが終わると、見えるチャンネルが増えます</h3>
-    <div class="seg" role="group" aria-label="表示を切り替え"><button type="button" data-v="before" aria-pressed="true">今</button><button type="button" data-v="after" aria-pressed="false">オリエンテーション後</button></div>
     <div class="compare">
-      <figure data-v="before"><div class="shots"><img src="img/campus-before-list.jpg" alt="ようこそカテゴリの一般、オリエンテーション日程、運営からのお知らせ、イベント告知、メディア更新のお知らせ、質問・お問い合わせチャンネル、ようこそ"><img src="img/campus-before-post.jpg" alt="運営からの10月のイベント告知の投稿"></div></figure>
-      <figure data-v="after" hidden><div class="shots"><img src="img/campus-after-list.jpg" alt="交流しようカテゴリのおしゃべり、運営より、海外大生の日常、ローカルニュース、通話募集、スモールイベント、大学生グループ、雑談、作業ルームと、学習相談カテゴリの地域別相談室、英語学習、奨学金"><img src="img/campus-after-post.jpg" alt="カナダのアルバイト事情の質問に、現地の留学生が返信しているやりとり"></div></figure>
+      <figure class="cmp before"><p class="cmp-label">今（オリエンテーション前）</p><div class="shots"><img src="img/campus-before-list.jpg" alt="ようこそカテゴリの一般、オリエンテーション日程、運営からのお知らせ、イベント告知、メディア更新のお知らせ、質問・お問い合わせチャンネル、ようこそ"><img src="img/campus-before-post.jpg" alt="運営からの10月のイベント告知の投稿"></div></figure>
+      <figure class="cmp after"><p class="cmp-label">オリエンテーション後</p><div class="shots"><img src="img/campus-after-list.jpg" alt="交流しようカテゴリのおしゃべり、運営より、海外大生の日常、ローカルニュース、通話募集、スモールイベント、大学生グループ、雑談、作業ルームと、学習相談カテゴリの地域別相談室、英語学習、奨学金"><img src="img/campus-after-post.jpg" alt="カナダのアルバイト事情の質問に、現地の留学生が返信しているやりとり"></div></figure>
     </div>
-    <p class="lead" id="campusMsg">「オリエンテーション後」を押して、見えるチャンネルの違いを比べてみてください。</p>
+    <p class="lead">交流しよう・学習相談のカテゴリが増えて、仲間やメンターとより多く関われるようになります。</p>
   </div>
   <div class="slide card">
     <h3>3種類のチャンネル <small style="font-weight:400;color:var(--muted)">タップで開く</small></h3>
@@ -1285,12 +1285,6 @@ document.querySelectorAll(".spot").forEach(s=> s.onclick = ()=>{
   render();
 });
 if(state.hot){ document.querySelector('.spot[data-k="id"]').classList.add("right"); $("hotMsg").textContent = HOT.id; $("hotMsg").className = "feedback ok"; }
-function setCampus(v){
-  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.v===v)));
-  document.querySelectorAll(".compare figure").forEach(f=> f.hidden = f.dataset.v!==v);
-  if(v==="after"){ state.campus = true; save(); $("campusMsg").textContent = "交流しよう・学習相談のカテゴリが増えて、仲間やメンターとより多く関われるようになります。"; render(); }
-}
-document.querySelectorAll(".seg button").forEach(b=> b.onclick = ()=>{ setCampus(b.dataset.v); Sound.pop(); });
 const TYPES_CH = ["# テキスト","💬 フォーラム","🔊 ボイス"];
 const sortSlides = SORT.map((item,k)=>{
   const box = document.createElement("div"); box.className = "slide card"; box.dataset.gate = "sort:" + k;
