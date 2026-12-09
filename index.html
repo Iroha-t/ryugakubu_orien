@@ -421,6 +421,11 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
   .sky-plane{display:none}
 }
 
+@media (max-width:480px){
+  .passport .pp-title{font-size:.74rem;letter-spacing:.08em}
+  .approved{top:46px;right:12px;font-size:.62rem;border-width:2px;padding:1px 7px}
+  .passport dd{font-size:.88rem}
+}
 /* ---------- パソコン(広い画面)用: スクロールせず1画面に収める ---------- */
 @media (min-width:960px) and (min-height:560px){
   .wrap{max-width:1120px}
@@ -478,17 +483,19 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
   .slide.card:has(#i-name) textarea{min-height:0}
   .slide.card:has(#i-name) .grid2{gap:8px 14px}
   /* 完了画面は2列 */
-  .step[data-name="完了"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;row-gap:10px;align-items:start}
+  /* 完了画面: 上段は「部員証 | ランク」を同じ高さで並べ、その下に出発ボタン・次の手順・メンターを横幅いっぱいで積む */
+  .step[data-name="完了"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;row-gap:14px;align-items:stretch}
   .step[data-name="完了"] .card{padding:16px 26px;gap:8px}
-  .step[data-name="完了"] .passport{padding:16px 22px;gap:10px}
+  .step[data-name="完了"] .passport{padding:18px 24px;gap:10px;align-content:center}
   .step[data-name="完了"] #departBtn{min-height:52px!important}
-  .step[data-name="完了"]>:first-child{grid-column:1/-1}
-  .step[data-name="完了"]>.passport,.step[data-name="完了"]>#departBtn{grid-column:1}
-  .step[data-name="完了"]>#rankCard,.step[data-name="完了"]>.card:last-child{grid-column:2}
+  .step[data-name="完了"]>:first-child{grid-column:1/-1;grid-row:1}
+  .step[data-name="完了"]>.passport{grid-column:1;grid-row:2}
+  .step[data-name="完了"]>#rankCard{grid-column:2;grid-row:2;align-content:center}
+  .step[data-name="完了"]>#departBtn{grid-column:1/-1;grid-row:3}
+  .step[data-name="完了"]>.card:last-child{grid-column:1/-1;grid-row:4}
   .step[data-name="完了"]>#matchDone{grid-column:1/-1;grid-row:5}
-  .step[data-name="完了"]>#rankCard{grid-row:2}
-  .step[data-name="完了"]>.passport{grid-row:2/span 2}
-  .step[data-name="完了"]>.card:last-child{grid-row:3/span 2}
+  .step[data-name="完了"] .next-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  @media (max-height:790px){.step[data-name="完了"]{row-gap:8px}.step[data-name="完了"] .rank-badge{font-size:2rem}.step[data-name="完了"] .passport{padding:12px 22px}.step[data-name="完了"] .card{padding:12px 26px}}
 }
 </style>
 </head>
