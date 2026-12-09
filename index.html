@@ -1327,7 +1327,7 @@ const sortSlides = SORT.map((item,k)=>{
   const opts = box.querySelector(".opts"), ex = box.querySelector(".explain");
   const mark = (j, fresh)=>{
     opts.querySelectorAll(".opt").forEach((x,y)=>{ x.classList.remove("right","wrong"); if(y===j) x.classList.add(j===item.a ? "right" : "wrong"); });
-    ex.hidden = false; ex.textContent = j===item.a ? "正解！ " + item.e : ["おしい！ もう一度、ほかの選択肢も見てみてね。","あと少し！ 別の選択肢を選んでみよう。","だいじょうぶ、何度でも選び直せます。もう一度どうぞ！"][Math.floor(Math.random()*3)];
+    ex.hidden = false; ex.textContent = j===item.a ? "正解！ " + item.e : ["おしい！ もう一度、ほかの選択肢も見てみてね。","あと少し！ 別の選択肢を選んでみよう。"][Math.floor(Math.random()*2)];
     if(fresh){ if(j===item.a){ Sound.correct(); burst(.35, originOf(opts)); award("sort:"+k, 150, opts.children[j], true); } else { Sound.wrong(); miss("sort:"+k); } }
   };
   TYPES_CH.forEach((t,j)=>{ const b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = t;
@@ -1424,7 +1424,7 @@ const quizSlides = QUIZ.map((item,k)=>{
   const opts = box.querySelector(".opts"), ex = box.querySelector(".explain");
   const mark = (j, fresh)=>{
     opts.querySelectorAll(".opt").forEach((x,y)=>{ x.classList.remove("right","wrong"); if(y===j) x.classList.add(j===item.a ? "right" : "wrong"); });
-    ex.hidden = false; ex.textContent = j===item.a ? "正解！ " + item.e : ["おしい！ もう一度、ほかの選択肢も見てみてね。","あと少し！ 別の選択肢を選んでみよう。","だいじょうぶ、何度でも選び直せます。もう一度どうぞ！"][Math.floor(Math.random()*3)];
+    ex.hidden = false; ex.textContent = j===item.a ? "正解！ " + item.e : ["おしい！ もう一度、ほかの選択肢も見てみてね。","あと少し！ 別の選択肢を選んでみよう。"][Math.floor(Math.random()*2)];
     if(fresh){ if(j===item.a){ Sound.correct(); burst(.5, originOf(opts.children[j])); toast(["正解！","ナイス！","その通り！"][k%3]); award("quiz:"+k, 150, opts.children[j], true); } else { Sound.wrong(); miss("quiz:"+k); } }
   };
   item.o.forEach((o,j)=>{ const b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = o;
