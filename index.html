@@ -444,7 +444,7 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
   .slide[data-gate="hot"]>:not(.hot){grid-column:1}
   .shots{display:flex;gap:10px;align-items:flex-start;justify-content:flex-start}
   .shots img,.shots img:first-child{width:auto;max-width:48%;max-height:calc(100vh - 480px);object-fit:contain}
-  .mentors{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mentors{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
   .dir-list{max-height:calc(100vh - 500px);overflow:auto}
   .chat-log{min-height:clamp(100px,calc(100vh - 660px),140px)}
   /* 自己紹介フォームは左右に並べる */
@@ -461,7 +461,8 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
   .step[data-name="完了"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
   .step[data-name="完了"]>:first-child{grid-column:1/-1}
   .step[data-name="完了"]>.passport,.step[data-name="完了"]>#departBtn{grid-column:1}
-  .step[data-name="完了"]>#rankCard,.step[data-name="完了"]>#matchDone,.step[data-name="完了"]>.card:last-child{grid-column:2}
+  .step[data-name="完了"]>#rankCard,.step[data-name="完了"]>.card:last-child{grid-column:2}
+  .step[data-name="完了"]>#matchDone{grid-column:1/-1;grid-row:5}
   .step[data-name="完了"]>#rankCard{grid-row:2}
   .step[data-name="完了"]>.passport{grid-row:2/span 2}
   .step[data-name="完了"]>.card:last-child{grid-row:3/span 2}
