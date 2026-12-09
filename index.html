@@ -306,6 +306,12 @@ details.chtype summary .ic svg{width:18px;height:18px;color:var(--brand)}
 
 .g5-chat,.g5-rules{display:grid;gap:10px;min-width:0;align-content:start}
 .g5-rules .rule{padding:8px 12px}
+
+/* まとめたカード（スマホは縦、パソコンは横に並べる） */
+.multi{gap:16px}
+.multi>.col{display:grid;gap:12px;align-content:start;min-width:0}
+.multi>.col+.col{border-top:1.5px solid var(--line);padding-top:16px}
+.multi .mission{border-radius:18px;padding:20px 16px}
 /* rules */
 .rule{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;cursor:pointer;border:1.5px solid var(--line);border-radius:16px;padding:12px;transition:border-color .2s,background .2s}
 .rule:has(input:checked){border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card))}
@@ -442,6 +448,10 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
   .lead{font-size:.95rem}
   body{line-height:1.65}
   /* 画像は画面の高さに収まる大きさにする */
+  .slide.multi{grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:22px;align-items:start}
+  .multi>.col+.col{border-top:0;padding-top:0;border-left:1.5px solid var(--line);padding-left:22px}
+  figure.sub{margin:0;display:grid;justify-items:center;gap:6px}
+  figure.sub img{width:auto;max-width:100%;max-height:calc(100vh - 360px);object-fit:contain;border-radius:16px}
   figure.slide{margin:0;display:grid;justify-items:center;gap:6px}
   figure.slide img{width:auto;max-width:100%;max-height:calc(100vh - 390px);object-fit:contain;border-radius:16px}
   .hot{width:fit-content;max-width:100%;justify-self:start}
@@ -1051,7 +1061,12 @@ const slidesOf = i => decks[i] ? decks[i].slides : [];
 const curSlide = () => slidesOf(state.step)[state.slide] || null;
 function gateOf(el){
   if(!el || !el.dataset.gate) return "";
-  const [k, arg] = el.dataset.gate.split(":");
+  // 「,」区切りで複数の条件を持てる（まとめたカード用）。足りないものの案内を最初に返す
+  for(const g of el.dataset.gate.split(",")){ const m = gateOne(g); if(m) return m; }
+  return "";
+}
+function gateOne(g){
+  const [k, arg] = g.split(":");
   switch(k){
     case "region":    return state.regions.length ? "" : "行ってみたい地域を選んでください";
     case "leaders":   { const n = 2 - state.leaders.length; return n>0 ? `あと${n}枚めくってください` : ""; }
@@ -1489,6 +1504,29 @@ setMute(Sound.muted);
 icons();
 renderTicket();
 if(state.regions.length) renderMatches("matches", "matchNote");
+/* ---------- 隣り合うカードを1枚にまとめる（めくる回数を減らす） ----------
+   groups は「列」の配列。各列には、そのゲートのカード番号（0始まり）を入れる。
+   まとめたカードの進める条件は、元のカードの条件をすべて満たすこと。パソコンでは左右に並び、スマホでは縦に並ぶ。 */
+function mergeSlides(stepIdx, groups){
+  const slides = [...steps[stepIdx].querySelectorAll(":scope > .slide")];
+  const used = groups.flat().map(i=> slides[i]);
+  const box = document.createElement("div"); box.className = "slide card multi"; box.style.setProperty("--n", groups.length);
+  const gate = used.map(e=> e.dataset.gate).filter(Boolean).join(",");
+  if(gate) box.dataset.gate = gate;
+  used[0].before(box);
+  groups.forEach(g=>{
+    const col = document.createElement("div"); col.className = "col";
+    g.forEach(i=>{ const el = slides[i]; el.classList.remove("slide","card"); el.classList.add("sub"); col.appendChild(el); });
+    box.appendChild(col);
+  });
+}
+mergeSlides(0, [[1],[2]]);                 // ゲート0: チェックイン1と2
+mergeSlides(1, [[0],[1]]);                 // ゲート1: 運営2人 + メンター集合写真
+mergeSlides(2, [[2],[3]]);                 // ゲート2: クイズ2問
+mergeSlides(2, [[0],[1]]);                 // ゲート2: ミッション + 3つの理念
+mergeSlides(3, [[0],[1],[2]]);             // ゲート3: 3つのPART
+mergeSlides(4, [[2],[3,4]]);               // ゲート4: チャンネルの種類 + チャンネルクイズ
+mergeSlides(6, QUIZ.map((_,k)=> [k]));     // ゲート6: 確認クイズ全問
 buildDecks();
 showMiles(false);
 render(1);
