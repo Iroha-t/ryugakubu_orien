@@ -304,6 +304,8 @@ details.chtype summary .ic svg{width:18px;height:18px;color:var(--brand)}
 .flyer{position:fixed;z-index:60;font-size:28px;pointer-events:none;animation:flyup 1.2s ease-out forwards}
 @keyframes flyup{to{transform:translate(var(--dx),-140px) scale(1.4) rotate(var(--rot));opacity:0}}
 
+.g5-chat,.g5-rules{display:grid;gap:10px;min-width:0;align-content:start}
+.g5-rules .rule{padding:8px 12px}
 /* rules */
 .rule{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;cursor:pointer;border:1.5px solid var(--line);border-radius:16px;padding:12px;transition:border-color .2s,background .2s}
 .rule:has(input:checked){border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card))}
@@ -432,6 +434,11 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
   .deck{margin-bottom:14px}
   .card{padding:14px 20px;gap:8px}
   .rulecard{padding-block:14px}
+  .slide.g5{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
+  .g5-rules{gap:6px}
+  @media (max-height:760px){.g5 .chat-log{min-height:60px}.g5-chat .lead{display:none}.g5-rules .rule{padding:3px 10px}.g5-rules h3{font-size:1rem}.g5-rules .eyebrow{display:none}.g5-rules .rule span span{font-size:.8rem;line-height:1.4}}
+  .g5-rules .rule{padding:6px 12px;gap:8px}
+  .g5-rules .rule span span{font-size:.85rem;line-height:1.5;display:block}
   .lead{font-size:.95rem}
   body{line-height:1.65}
   /* 画像は画面の高さに収まる大きさにする */
@@ -660,7 +667,8 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
 <section class="step" data-name="ルールとはじめの一歩" hidden>
   <div class="stephead"><span class="num" aria-hidden="true">05</span><div><p class="eyebrow">GATE 05</p><h2>ルールとはじめの一歩</h2></div></div>
 
-  <div class="slide card" data-gate="chat">
+  <div class="slide card g5" data-gate="g5">
+    <div class="g5-chat">
     <p class="eyebrow">やってみよう</p>
     <h3>この質問、どこに送る？</h3>
     <p class="lead">Discordの画面で、実際に質問を送ってみましょう。</p>
@@ -675,13 +683,18 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
         </div>
       </div>
     </div>
+    </div>
+    <div class="g5-rules">
+      <p class="eyebrow">5つのルール</p>
+      <h3>読んだら、ひとつずつチェック</h3>
+      <label class="rule"><input type="checkbox" id="r1"><span><b>留学に関する質問は、みんなが見えるチャンネルで</b><span>「一人の質問はみんなの質問」。#地域別相談室 や #奨学金 などで質問すると、ほかの部員も情報を得られて助け合えます。</span></span></label>
+      <label class="rule"><input type="checkbox" id="r2"><span><b>最低限のリスペクトを</b><span>発言するときは、メンターやほかの部員へのリスペクトを忘れずに。</span></span></label>
+      <label class="rule"><input type="checkbox" id="r3"><span><b>部員同士でも情報交換しよう</b><span>みんなの役に立ちそうな情報はどんどんシェアして、仲間の輪を広げましょう。</span></span></label>
+      <label class="rule"><input type="checkbox" id="r4"><span><b>一緒にコミュニティを盛り上げよう</b><span>気になる投稿には返信やリアクションをしてみましょう。</span></span></label>
+      <label class="rule"><input type="checkbox" id="r5"><span><b>個人的な質問はKotaかKanonへ</b><span>個人的な質問や相談は、KotaかKanonにDMしてください。</span></span></label>
+    </div>
   </div>
 
-  <div class="slide card rulecard" data-gate="rule:r1"><span class="rule-ic"><i data-lucide="users"></i></span><p class="eyebrow">RULE 1 / 5</p><h3>留学に関する質問は、みんなが見えるチャンネルで</h3><p>「一人の質問はみんなの質問」。#地域別相談室 や #奨学金 などで質問すると、ほかの部員も情報を得られて助け合えます。</p><label class="rule"><input type="checkbox" id="r1"><span><b>わかった！</b></span></label></div>
-  <div class="slide card rulecard" data-gate="rule:r2"><span class="rule-ic"><i data-lucide="heart-handshake"></i></span><p class="eyebrow">RULE 2 / 5</p><h3>最低限のリスペクトを</h3><p>発言するときは、メンターやほかの部員へのリスペクトを忘れずに。</p><label class="rule"><input type="checkbox" id="r2"><span><b>わかった！</b></span></label></div>
-  <div class="slide card rulecard" data-gate="rule:r3"><span class="rule-ic"><i data-lucide="share-2"></i></span><p class="eyebrow">RULE 3 / 5</p><h3>部員同士でも情報交換しよう</h3><p>みんなの役に立ちそうな情報はどんどんシェアして、仲間の輪を広げましょう。</p><label class="rule"><input type="checkbox" id="r3"><span><b>わかった！</b></span></label></div>
-  <div class="slide card rulecard" data-gate="rule:r4"><span class="rule-ic"><i data-lucide="party-popper"></i></span><p class="eyebrow">RULE 4 / 5</p><h3>一緒にコミュニティを盛り上げよう</h3><p>気になる投稿には返信やリアクションをしてみましょう。</p><label class="rule"><input type="checkbox" id="r4"><span><b>わかった！</b></span></label></div>
-  <div class="slide card rulecard" data-gate="rule:r5"><span class="rule-ic"><i data-lucide="lock"></i></span><p class="eyebrow">RULE 5 / 5</p><h3>個人的な質問はKotaかKanonへ</h3><p>個人的な質問や相談は、KotaかKanonにDMしてください。</p><label class="rule"><input type="checkbox" id="r5"><span><b>わかった！</b></span></label></div>
 
   <div class="slide card">
     <p class="eyebrow">はじめの一歩</p>
@@ -1048,6 +1061,7 @@ function gateOf(el){
     case "hot":       return state.hot ? "" : "Discord IDの場所をタップしてください";
     case "campus":    return state.campus ? "" : "「オリエンテーション後」を押してください";
     case "sort":      return state.sort[arg]===SORT[arg].a ? "" : "正しいチャンネルを選んでください";
+    case "g5":        return !state.chat ? "左の質問を送ってみてください" : state.rules.length<5 ? "ルールを読んで、5つとも「わかった」にチェック" : "";
     case "chat":      return state.chat ? "" : "質問を送ってみてください";
     case "rule":      return state.rules.includes(arg) ? "" : "読んだら「わかった！」をタップ";
     case "quiz":      return state.quiz[arg]===QUIZ[arg].a ? "" : "正解を選んでください";
