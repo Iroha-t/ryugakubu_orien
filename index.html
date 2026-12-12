@@ -707,19 +707,19 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
   </div>
 
 
-  <div class="slide card">
+  <div class="slide card" data-gate="intro">
     <p class="eyebrow">はじめの一歩</p>
     <h3>自己紹介文を作っておこう</h3>
     <p>権限がついたら「自己紹介（部員）」チャンネルに投稿します。ここで書いておけば、コピーして貼るだけです。</p>
     <div class="grid2">
-      <label class="field" for="i-name">お名前、ニックネーム<input type="text" id="i-name" placeholder="例: はると"></label>
-      <label class="field" for="i-grade">学年<input type="text" id="i-grade" placeholder="例: 高校2年"></label>
-      <label class="field" for="i-country">どんな国に行ってみたい？<input type="text" id="i-country" placeholder="例: アメリカ、カナダ"></label>
+      <label class="field" for="i-name"><span>お名前、ニックネーム <small style="color:var(--accent)">必須</small></span><input type="text" id="i-name" placeholder="例: はると"></label>
+      <label class="field" for="i-grade"><span>学年 <small style="color:var(--accent)">必須</small></span><input type="text" id="i-grade" placeholder="例: 高校2年"></label>
+      <label class="field" for="i-country"><span>どんな国に行ってみたい？ <small style="color:var(--accent)">必須</small></span><input type="text" id="i-country" placeholder="例: アメリカ、カナダ"></label>
       <label class="field" for="i-status">留学のステータス
         <select id="i-status"><option>興味あり！</option><option>情報収集中</option><option>準備中</option><option>応募中</option><option>進学先決定</option></select></label>
     </div>
     <label class="field" for="i-field">興味あるプログラムや専攻<input type="text" id="i-field" placeholder="例: 環境学、交換留学"></label>
-    <label class="field" for="i-msg">意気込み<textarea id="i-msg" rows="2" placeholder="例: 奨学金について情報を集めたいです！よろしくお願いします！"></textarea></label>
+    <label class="field" for="i-msg"><span>意気込み <small style="color:var(--accent)">必須</small></span><textarea id="i-msg" rows="2" placeholder="例: 奨学金について情報を集めたいです！よろしくお願いします！"></textarea></label>
     <div class="dmsg" aria-label="Discordでの見え方のプレビュー">
       <span class="av" id="introAv">?</span>
       <div class="dbody"><b id="introWho">あなた</b><time>今日</time><div class="out" id="introOut"></div></div>
@@ -1055,6 +1055,7 @@ function gateOne(g){
     case "hot":       return state.hot ? "" : "Discord IDの場所をタップしてください";
     case "campus":    return state.campus ? "" : "「オリエンテーション後」を押してください";
     case "sort":      return state.sort[arg]===SORT[arg].a ? "" : "チャンネルを選んでみてね";
+    case "intro":     return ["i-name","i-grade","i-country","i-msg"].every(id=> ($(id).value||"").trim()) ? "" : "お名前・学年・行ってみたい国・意気込みを入力してね";
     case "g5":        return !state.chat ? "左の質問を送ってみてください" : state.rules.length<5 ? "ルールを読んで、5つとも「わかった」にチェック" : "";
     case "chat":      return state.chat ? "" : "質問を送ってみてください";
     case "rule":      return state.rules.includes(arg) ? "" : "読んだら「わかった！」をタップ";
@@ -1377,7 +1378,7 @@ function updateIntro(){
 }
 IF.forEach(id=>{
   if(state.intro[id]!=null) $(id).value = state.intro[id];
-  $(id).addEventListener("input", ()=>{ state.intro[id] = $(id).value; save(); updateIntro();
+  $(id).addEventListener("input", ()=>{ state.intro[id] = $(id).value; save(); updateIntro(); render();
     const d = document.querySelector(".dmsg"); d.classList.add("typing"); clearTimeout(typingTimer); typingTimer = setTimeout(()=>d.classList.remove("typing"), 900); });
 });
 if(!state.intro["i-name"] && state.nick) $("i-name").value = state.nick;
