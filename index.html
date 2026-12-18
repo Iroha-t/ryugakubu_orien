@@ -69,11 +69,19 @@ header.top img{width:36px;height:36px}
 .track .plane svg{width:16px;height:16px;transform:rotate(45deg)}
 .iconbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none;transition:transform .15s}
 .iconbtn:active{transform:scale(.92)}
-.soundbtn{display:inline-flex;align-items:center;gap:6px;flex:none;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--brand-deep);font-weight:700;font-size:.8rem;white-space:nowrap;transition:transform .15s,background .15s}
-.soundbtn:active{transform:scale(.95)}
-.soundbtn .si{font-size:1.05rem;line-height:1}
-.soundbtn[aria-pressed="true"]{background:var(--mist);color:var(--muted)}
-@media (max-width:480px){.soundbtn{padding:0 10px}.soundbtn .st{display:none}}
+.soundsw{display:inline-flex;align-items:center;gap:8px;flex:none;background:none;border:0;padding:4px 2px;color:var(--brand-deep);font-weight:700;font-size:.78rem;white-space:nowrap}
+.soundsw .bar{position:relative;display:block;width:60px;height:28px;border-radius:999px;background:var(--brand);transition:background .2s;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)}
+.soundsw .bar i{position:absolute;top:3px;left:35px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
+.soundsw .bar em{position:absolute;top:0;line-height:28px;font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.04em;color:#fff}
+.soundsw .bar .on{left:9px}
+.soundsw .bar .off{right:8px;display:none}
+.soundsw[aria-checked="false"] .bar{background:#b8c4c9}
+.soundsw[aria-checked="false"] .bar i{left:3px}
+.soundsw[aria-checked="false"] .bar .on{display:none}
+.soundsw[aria-checked="false"] .bar .off{display:block}
+.soundsw:active .bar i{width:26px}
+.soundsw:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:999px}
+@media (max-width:480px){.soundsw .sl{display:none}}
 .iconbtn svg{width:20px;height:20px;color:var(--brand)}
 
 /* ---------- live boarding pass ---------- */
@@ -555,7 +563,7 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
       <div class="route-label"><span id="stepName">ようこそ</span><span id="stepCount">0 / 6</span></div>
       <div class="track" aria-hidden="true"><div class="done" id="trackDone"></div><span class="plane" id="plane"><i data-lucide="plane"></i></span></div>
     </div>
-    <button class="soundbtn" id="mute" type="button" aria-pressed="false" aria-label="効果音をオフにする"><span class="si" aria-hidden="true">🔊</span><span class="st">効果音 ON</span></button>
+    <button class="soundsw" id="mute" type="button" role="switch" aria-checked="true" aria-label="効果音"><span class="sl">効果音</span><span class="bar" aria-hidden="true"><i></i><em class="on">ON</em><em class="off">OFF</em></span></button>
   </div>
 </header>
 
@@ -971,8 +979,7 @@ const Sound = {
 };
 function setMute(m){
   Sound.muted = m; store.set("ryugakubu-muted", m);
-  const b = $("mute"); b.setAttribute("aria-pressed", String(m)); b.setAttribute("aria-label", m ? "効果音をオンにする" : "効果音をオフにする");
-  b.querySelector(".si").textContent = m ? "🔇" : "🔊"; b.querySelector(".st").textContent = m ? "効果音 OFF" : "効果音 ON";
+  const b = $("mute"); b.setAttribute("aria-checked", String(!m)); b.setAttribute("aria-label", m ? "効果音 オフ（押すとオン）" : "効果音 オン（押すとオフ）");
 }
 $("mute").onclick = () => { setMute(!Sound.muted); if(!Sound.muted) Sound.pop(); };
 
