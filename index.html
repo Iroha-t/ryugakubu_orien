@@ -197,6 +197,36 @@ input[type=text],textarea,select{font:inherit;color:var(--fg);background:var(--b
 .sky-meta{display:flex;flex-wrap:wrap;gap:8px}
 .sky-meta span{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:700}
 
+
+/* ---- ようこそ画面の見た目 ---- */
+.sky{background:
+  radial-gradient(60% 70% at 88% 18%,rgba(255,255,255,.22),transparent 60%),
+  radial-gradient(50% 60% at 8% 105%,rgba(255,176,128,.28),transparent 62%),
+  linear-gradient(160deg,var(--brand-deep),var(--brand) 55%,var(--sub))}
+.sky-inner{position:relative;gap:12px;padding-top:96px}
+.sky-logo{position:absolute;right:-4px;top:14px;width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.28));animation:bob 6s ease-in-out infinite;z-index:-1}
+.sky h1{font-size:clamp(1.9rem,7.4vw,2.6rem);line-height:1.25;letter-spacing:.01em}
+.sky h1 .hl{box-shadow:inset 0 -.2em var(--accent);padding:0 .1em}
+.sky .sky-lead{font-size:1rem;line-height:1.8;max-width:34em}
+.sky-steps{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:8px;max-width:34em}
+.sky-steps li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:6px 12px;font-weight:700;font-size:.88rem;backdrop-filter:blur(2px)}
+.sky-steps li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-family:var(--font-stamp);font-size:.85rem}
+@media (max-width:600px){
+  .sky .tag{display:none}
+  .sky-inner{padding-top:84px;gap:10px}
+  .sky-steps{gap:6px}
+  .sky .sky-lead{font-size:.95rem;line-height:1.7}
+}
+@media (min-width:900px){
+  .sky{padding:40px 52px}
+  .sky-inner{padding-top:44px;padding-right:300px;gap:14px}
+  .sky-logo{width:250px;height:250px;right:8px;top:6px}
+  .sky h1{font-size:clamp(2.6rem,4.2vw,3.4rem)}
+  .sky .sky-lead{font-size:1.08rem}
+  .sky-steps{grid-template-columns:repeat(3,auto);justify-content:start;max-width:none}
+  .t1{left:46%;top:8%}.t2{right:6%;top:70%}.t3{right:30%;top:80%}.t4{left:58%;top:12%}.t5{right:4%;top:8%;left:auto}
+}
+
 /* mentor match */
 .mentors{display:grid;gap:12px}
 .mentor{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;background:linear-gradient(135deg,var(--card),var(--peach));border:1.5px solid color-mix(in srgb,var(--accent) 40%,var(--line));border-radius:20px;padding:14px;animation:float-in .7s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--k,0) * 160ms)}
@@ -555,9 +585,15 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
     <span class="sky-plane" aria-hidden="true"><i data-lucide="plane"></i></span>
     <span class="tag t1" aria-hidden="true">NEW YORK</span><span class="tag t2" aria-hidden="true">LONDON</span><span class="tag t3" aria-hidden="true">SYDNEY</span><span class="tag t4" aria-hidden="true">TORONTO</span><span class="tag t5" aria-hidden="true">SINGAPORE</span>
     <div class="sky-inner">
+      <img class="sky-logo" src="img/logo.png" alt="みんなの留学部" width="400" height="400">
       <p class="kicker">WELCOME ABOARD</p>
-      <h1>みんなの留学部へ<br>ようこそ</h1>
-      <p>ミーティングに参加しなくても、自分のペースでオリエンテーションを受けられます。カードを1枚ずつめくって進み、ゲートを通るたびに上の搭乗券にスタンプがたまります。</p>
+      <h1>みんなの留学部へ<br><span class="hl">ようこそ</span></h1>
+      <p class="sky-lead">ミーティングに出られなくても大丈夫。自分のペースで、オリエンテーションを受けられます。</p>
+      <ol class="sky-steps" aria-label="進み方">
+        <li><b>1</b><span>カードをめくる</span></li>
+        <li><b>2</b><span>ゲートのクイズに答える</span></li>
+        <li><b>3</b><span>自己紹介を書いて完了</span></li>
+      </ol>
       <div class="sky-meta"><span>約15分</span><span>全6ゲート</span><span>スマホOK</span></div>
     </div>
   </div>
