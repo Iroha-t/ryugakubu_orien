@@ -427,9 +427,25 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
   .passport dd{font-size:.88rem}
 }
 .done-card{max-width:640px;width:100%;justify-self:center}
+.done-grid{display:grid;gap:14px;width:100%;max-width:640px;justify-self:center}
+.done-grid .done-card{max-width:none}
+.rec-card h3{margin-bottom:2px}
+.rec-card .mentors{margin-top:8px}
+.mentors.compact .mentor{grid-template-columns:52px 1fr;gap:10px;padding:10px;border-radius:16px}
+.mentors.compact .mentor .mav{width:52px;height:52px}
+.mentors.compact .mentor b{font-size:1rem}
+.mentors.compact .mentor .tags,.mentors.compact .mentor .mmsg,.mentors.compact .mentor .why:not(.how){display:none}
+.mentors.compact .mentor .tagline{font-size:.75rem}
 .done-actions{display:grid;gap:10px}
 /* ---------- パソコン(広い画面)用: スクロールせず1画面に収める ---------- */
 @media (min-width:960px) and (min-height:560px){
+  .done-grid{max-width:1040px;grid-template-columns:1fr 1fr;align-items:start}
+  .mentors.compact{grid-template-columns:1fr;gap:8px}
+  .rec-card .lead{font-size:.8rem;line-height:1.5}
+  .mentors.compact .mentor{padding:8px 10px}
+  .mentors.compact .mentor .how{font-size:.75rem}
+  .mentors.compact .mentor .school{font-size:.75rem}
+  .mentors.compact .mentor .mav{width:46px;height:46px}
   .wrap{max-width:1120px}
   main{padding-block:6px 78px}
   section.step{gap:14px}
@@ -757,6 +773,7 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
     <h1>オリエンテーション完了！</h1>
     <p class="lead" id="doneLead">ご参加ありがとうございました。</p>
   </div>
+  <div class="done-grid">
   <div class="card done-card">
     <h3>つぎは、自己紹介を投稿しよう</h3>
     <p class="lead">下の自己紹介文をコピーして、Discordの「自己紹介（部員）」チャンネルに貼り付けてください。運営がDiscord IDを確認して権限を付けると、チャンネルが見えるようになります。</p>
@@ -768,6 +785,12 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
       <button class="btn accent" id="departBtn" type="button"><i data-lucide="copy"></i>コピーして Discordを開く</button>
       <button class="btn ghost" id="copyDone" type="button">コピーだけする</button>
     </div>
+  </div>
+  <div class="card done-card rec-card">
+    <h3>おすすめのメンター</h3>
+    <p class="lead" id="doneMatchNote"></p>
+    <div class="mentors compact" id="doneMatches"></div>
+  </div>
   </div>
 </section>
 
@@ -1436,6 +1459,7 @@ function renderDone(){
   $("doneIntro").textContent = introText();
   const n = ($("i-name").value || state.nick || "").trim();
   $("doneAv").textContent = n ? [...n][0] : "?"; $("doneWho").textContent = n || "あなた";
+  renderMatches("doneMatches", "doneMatchNote");
 }
 function copyIntroText(after){
   const t = introText();
