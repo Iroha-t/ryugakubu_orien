@@ -431,6 +431,8 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
 .done-grid .done-card{max-width:none}
 .rec-card h3{margin-bottom:2px}
 .rec-card .mentors{margin-top:8px}
+.mtip{font-size:.78rem;line-height:1.6;color:var(--muted);margin-top:10px;background:var(--mist);border-radius:12px;padding:8px 12px}
+.mtip b{color:var(--brand-deep)}
 .mentors.compact .mentor{grid-template-columns:52px 1fr;gap:10px;padding:10px;border-radius:16px}
 .mentors.compact .mentor .mav{width:52px;height:52px}
 .mentors.compact .mentor b{font-size:1rem}
@@ -441,7 +443,12 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
 @media (min-width:960px) and (min-height:560px){
   .done-grid{max-width:1040px;grid-template-columns:1fr 1fr;align-items:start}
   .mentors.compact{grid-template-columns:1fr;gap:8px}
-  .rec-card .lead{font-size:.8rem;line-height:1.5}
+  .rec-card .lead{display:none}
+  .rec-card.card{gap:0}
+  .rec-card .mentors{margin-top:6px}
+  .mentors.compact .mentor{padding:6px 10px}
+  .mentors.compact .mentor .tagline{margin:0}
+  .mtip{margin-top:8px;padding:6px 10px;font-size:.74rem;line-height:1.5}
   .mentors.compact .mentor{padding:8px 10px}
   .mentors.compact .mentor .how{font-size:.75rem}
   .mentors.compact .mentor .school{font-size:.75rem}
@@ -790,6 +797,7 @@ section.step:not([hidden]) .rank-badge{animation:pop .6s both 1.5s}
     <h3>おすすめのメンター</h3>
     <p class="lead" id="doneMatchNote"></p>
     <div class="mentors compact" id="doneMatches"></div>
+    <p class="mtip"><b>メンションのしかた</b>　Discordの相談室で <span class="mention">@</span> を入力すると名前の候補が出ます。メンターを選んで質問を送ると、本人に通知が届きます。</p>
   </div>
   </div>
 </section>
@@ -832,7 +840,6 @@ const MENTORS = [
   {"name": "Kanon", "school": "Middlebury College", "country": "アメリカ", "major": "全体統括", "regions": ["アメリカ"], "fields": [], "types": ["大学進学"], "photo": "img/kanon.jpg", "discord": true, "note": "IB校からアメリカのリベラルアーツ大学へ。笹川平和財団奨学金の一期生。"},
   {"name": "Kota", "school": "The University of Sydney", "country": "オーストラリア", "major": "全体統括", "regions": ["オーストラリア"], "fields": [], "types": ["大学進学"], "photo": "img/kota.jpg", "discord": true, "note": "高校2年で留学を決意し、ファンデーションコースを経てシドニー大学へ。"},
   {"name": "Sota", "school": "ウォーリック大学", "country": "イギリス", "major": "経済学", "regions": ["イギリス"], "fields": ["ビジネス・経済"], "types": ["大学進学"], "photo": "", "url": "https://www.ryupass.com/connect-members/1", "note": "シンガポール育ち、IBからウォーリック大で経済学を学ぶ。", "tags": ["経済学", "地方大学", "イギリス", "旅行好き", "ランニング", "アクティブ"], "msg": "これを読んでいるそこのあなた！日本人イギリス大学生Sotaです！あなたは今留学への興味で溢れてこのページに辿り着いたはずです。周りとは違う自分を見つける旅への第一歩、その行動力はさすがです！自分自身シンガポールで育ちイギリスの大学へ進学できる恵まれた環境にいましたが、留学というのは自分の置かれた状況にかかわらず、私たち若者の未来を応援してくれる人を味方につければ誰でもできます。そんな応援を求めている人、そもそも留学すべきか悩んでいる人、いつでも僕に連絡ください！どんなことでも相談に乗ります！", "links": [["Instagram", "https://www.instagram.com/sotas4n/"]]},
-  {"name": "Haru", "school": "カリフォルニア大学バークレー校", "country": "アメリカ", "major": "社会環境学・社会福祉", "regions": ["アメリカ"], "fields": ["人文・社会"], "types": ["大学進学"], "photo": "https://www.ryupass.com/static/members/face/haru.jpg", "url": "https://www.ryupass.com/connect-members/2", "note": "IB校から米国のUCバークレーへ進み、環境と社会問題を学ぶ。", "tags": ["サステナビリティ", "国際協力", "アフリカ", "スポーツ観戦", "ダンス", "アメリカ"], "msg": "みなさん、はじめまして！カリフォルニア大学バークレー校に通っている鈴木花春です。日本で育ち、高校までIB校に通ったあと、アメリカの大学に進学しました。最初は海外大学の受験方法や大学生活が全く想像できず、不安に思うことも多かったですが、実際に飛び込んでみると新しい出会いや学びがたくさんあり、とても充実した毎日を送っています。今は環境学や社会問題について学びながら、学生団体やインターンなどにも挑戦しています。海外大学受験のことや大学生活のリアル、課外活動のことなど、気になることがあればぜひ気軽に相談してください！一緒に将来の選択肢を広げていきましょう。", "links": [["Instagram", "https://www.instagram.com/haru042986/"], ["LinkedIn", "https://www.linkedin.com/in/haru-suzuki"]]},
   {"name": "Waka", "school": "セント・クラウド州立大学", "country": "アメリカ", "major": "コミュニケーション学", "regions": ["アメリカ"], "fields": ["人文・社会"], "types": ["大学進学"], "photo": "", "url": "https://www.ryupass.com/connect-members/3", "note": "日本の大学を中退し、米国の大学で後悔のない進路を歩んでいる。", "tags": ["コミュニケーション学", "地方大学", "アメリカ", "野球観戦", "ディズニー", "ミネソタ"], "msg": "みなさん、初めまして！アメリカ・ミネソタ州のセント・クラウド州立大学でコミュニケーション学を専攻している、wakaです！私は小中高と一般的な公立学校に通い、一度コロナの影響で日本の大学に入学しましたが、カリフォルニアに9ヶ月間交換留学した時に米国大学の雰囲気に惹かれ、日本の大学に戻るのではなく海外大学進学という決断をしました。学部同期でこの進路を選んだのは私だけでしたが、この決断を後悔したことは一度もありません。だから皆さんにも自分が本当にやりたい勉強と自分に合った最高の環境を選んで後悔のない進路選択をしてほしいと思っています。また私自身、日本の大学、交換留学、正規留学全て経験しているので、そんな自分だからこその視点でみなさんの夢への挑戦を後押し出来たらと考えています！"},
   {"name": "Miyuki", "school": "グリネル大学", "country": "アメリカ", "major": "政治学・平和紛争研究", "regions": ["アメリカ"], "fields": ["人文・社会"], "types": ["大学進学"], "photo": "https://www.ryupass.com/static/members/face/miyuki.jpg", "url": "https://www.ryupass.com/connect-members/4", "note": "日本の公立高校からリベラルアーツカレッジへ進学し、政治学を学ぶ。", "tags": [], "msg": "初めまして！グリネル大学のMiyukiです。受験期は費用の心配や一つも合格しなかったらどうしようと本当に不安な日々でした。一時期はやっぱり海外大受験はやめようと本気で考えたこともあります。でも今振り返ってみると大学で過ごす日々と同じくらい、海外大に入るまでにした活動や努力の全てが本当に意味のあるものだと断言できます。言われたことをただやるのではなく、自分で何をしなくてはいけないのか考えて進む受験。不安は付きものですが後で絶対に後悔しない経験となるはずです！メンターは皆さんを助けたい気持ちでいっぱいなので、躊躇わずに相談してください！応援しています。"},
   {"name": "Ayana", "school": "サンディエゴ・メサカレッジ", "country": "アメリカ", "major": "経済学", "regions": ["アメリカ"], "fields": ["ビジネス・経済"], "types": ["大学進学"], "photo": "", "url": "https://www.ryupass.com/connect-members/5", "note": "中学と高校で計2回留学し、サンディエゴのコミカレで経済学を学ぶ。", "tags": ["文系", "経済学", "アメリカ", "中学留学", "高校留学", "海"], "msg": "初めまして、Mesa College1年生のAyanaです！ディスニーチャンネルに憧れ、気づけばアメリカに留学。中高通して2回の留学を経験し、現在カリフォルニア州にあるSan Diegoという場所で経済学を学んでいます！中学生だけど留学に行ってみたい、、高校生で海外の高校に通ってみたいけど、、どんな学生さんの留学に対する相談に、私の経験が誰かのためになったらと思っています！どんな相談でも乗ります、気軽に相談してみてくださいね！", "links": [["TikTok", "https://www.tiktok.com/@cloverfoever"]]},
@@ -845,7 +852,6 @@ const MENTORS = [
   {"name": "Eito", "school": "エディンバラ大学", "country": "イギリス", "major": "計算物理学", "regions": ["イギリス"], "fields": ["理系・エンジニア"], "types": ["大学進学"], "photo": "", "url": "https://www.ryupass.com/connect-members/12", "note": "バンコクのインター校から、エディンバラ大で物理学を学ぶ。", "tags": ["理系", "物理学", "イギリス", "エディンバラ", "起業家", "ムエタイ"], "msg": "初めまして。エイトです。僕は注２の時に父の転勤でバンコクに引っ越し、そこからずっとインターナショナルスクールに通っていました。\nこっちに来てからは周りの縁に恵まれ、AIやIBプログラムに関する事業に関わるようになりました。また、趣味としてはムエタイとサウナをして整っています笑\n色々な方々と繋がって意見交換をできたらと思っております。よろしくお願いします！", "links": [["LinkedIn", "https://www.linkedin.com/in/eito-fukagawa-70a1a0354/"]]},
   {"name": "Saku", "school": "ニューサウスウェールズ大学", "country": "オーストラリア", "major": "マーケティング", "regions": ["オーストラリア"], "fields": ["ビジネス・経済"], "types": ["大学進学"], "photo": "", "url": "https://www.ryupass.com/connect-members/13", "note": "日本のIB校からオーストラリアの大学へ進学。", "tags": ["文系", "オーストラリア", "商学", "マーケティング", "英語圏", "正規留学"], "msg": "みなさん、初めまして！オーストラリアのシドニーにあるニューサウスウェールズ大学2年生のSakuです。私は高校までずっと日本で育ち、大学で初めて海外留学をしました。自分から海外に出ることを選んだものの、日本でもしたことがない一人暮らしだったり、完全に新しい環境での友達作りだったり、色々なことが不安でいっぱいだったことを覚えています。けれど、実際に飛び込んでしまえば本当になんとかなる！ということを身をもって実感しました。これから不安なこともあるとは思いますが、なんでもぶつけてくれると嬉しいです！\n皆さんの海外への一歩をサポートします！"},
   {"name": "Aoi", "school": "イーストアングリア大学", "country": "イギリス", "major": "国際開発学", "regions": ["イギリス"], "fields": ["人文・社会"], "types": ["大学進学"], "photo": "", "url": "https://www.ryupass.com/connect-members/14", "note": "愛知出身、イギリスのイーストアングリア大学で国際開発学を学ぶ。", "tags": ["文系", "イギリス田舎節約生活", "英語圏", "国際開発学", "アフリカインターン"], "msg": "こんにちは！イーストアングリア大学に通う3年生のAoiです。高校まで愛知県の田舎で育ち、高校卒業後1年東京でファウンデーションコースを受け、イギリスに飛びこみました。海外進学を考え始めた時から大学生活を含めて、たくさんのわくわくと同時にたくさんの海外ならではの壁を経験しました。でも本当に大学生の間に海外で生き抜く経験をしてよかったと胸を張って言えます！\n皆さんの海外に興味を持つその素敵な感性をぜひ将来に活かしていただけるよう、私の経験や私が高校生の時に知りたかった情報も含めてできるだけお渡ししたいのでなんでも相談してください！"},
-  {"name": "Miku", "school": "ブリティッシュコロンビア大学", "country": "カナダ", "major": "経営学", "regions": ["カナダ"], "fields": ["ビジネス・経済"], "types": ["大学進学"], "photo": "", "url": "https://www.ryupass.com/connect-members/15", "note": "留学経験なしからカナダへ渡り、UBCで経営学を学ぶ。", "tags": ["カナダ", "ビジネス", "経営", "マーケティング", "文系", "画像編集"], "msg": "皆さんはじめまして。カナダのブリティッシュコロンビア大学2年生のMIKUです。高校まで日本の高校に通っていたので、1度も留学経験はありません。大学に入ってからは全てが英語の環境になり、最初は友達が何を言ってるかも教授が何を言ってるかも聞き取れず、とても苦労をしましたが、今では周りの友達が助けてくれたり、自分自身の英語力も上がってきて、当初よりはだいぶ余裕があります。周りにも留学をしている。友達はたくさんいるので、ぜひ不安になったら私でも同じ留学先から来ている子に相談しながら1人で抱え込まず一緒に頑張りましょう。留学をしてる時点であなたはとっても勇気があります。誇りを持ってください。"},
   {"name": "Ryan", "school": "ウィスコンシン大学マディソン校", "country": "アメリカ", "major": "不動産・マーケティング", "regions": ["アメリカ"], "fields": ["ビジネス・経済"], "types": ["大学進学"], "photo": "https://www.ryupass.com/static/members/face/ryan.jpg", "url": "https://www.ryupass.com/connect-members/16", "note": "中学卒業直前に渡米し、ウィスコンシン大で不動産・マーケを専攻。", "tags": ["アメリカ", "州立大学", "移住済み", "不動産学", "サッカー", "Party School"], "msg": "アメリカのウィスコンシン大学マディソン校3年のRyanです。\n私自身、都内で生まれ育ち中学を卒業する直前にアメリカへ移住し、現地の高校に通った後に現在の大学へ進学しました。大学では不動産とマーケティングを専攻しており、他のビジネスクラス全般も履修したので質問があれば気軽に話しましょう！！\nアメリカでの高校生活や現地でのサッカー経験、大学での失敗談ややらかしなどなど何でも聞いていてください👍"},
   {"name": "Koume", "school": "メルボルン大学", "country": "オーストラリア", "major": "医用生体工学", "regions": ["オーストラリア"], "fields": ["理系・エンジニア", "医療・生命"], "types": ["大学進学"], "photo": "", "url": "https://www.ryupass.com/connect-members/17", "note": "日本の大学から再挑戦し、メルボルンで医工学を学ぶ。", "tags": ["理系", "医療工学", "研究", "オーストラリア", "テニス", "カラオケ"], "msg": "メルボルン大学で医工学を専攻し、Femtechデバイスの研究を目指して学んでいます！一度は日本の大学に進学したものの、最先端の環境で学びたい思いが再燃し再挑戦を決めました。普段は小４から続けるテニスで汗を流し、日本にいる時は大好きな１人カラオケに何時間も没頭して息抜きしています笑！最近はSNSで留学生活のリアルを発信するのも大切な趣味です。ヘビーな理系の勉強と趣味とバイトの両立には日々苦戦の連続ですが、メリハリをつけ全力で楽しむ毎日はとても充実しています。進路に悩む中高生へ伝えたいのは、「最初から一つの正解を選ばなくてもいい」ということ。一度別の道を通っても、自分の情熱に従って軌道修正できます。勉強も自分の「好き」も欲張りに、自分がワクワクする未来へ一歩踏み出してみてください！", "links": [["Linktree", "https://linktr.ee/uummee_18"]]},
   {"name": "Yumiko", "school": "シンガポール国立大学", "country": "シンガポール", "major": "経営学", "regions": ["アジア"], "fields": ["ビジネス・経済"], "types": ["大学進学"], "photo": "", "url": "https://www.ryupass.com/connect-members/18", "note": "高校からシンガポールへ移り、NUSでビジネスを学ぶ。", "tags": ["文系", "BBA", "シンガポール", "東南アジア", "英語圏", "ダンス"], "msg": "みなさん初めまして！NUS Business Schoolに通っているYumikoです。私は父の転勤をきっかけに高校からシンガポールへ移住し、IBを経て現在NUSでビジネスを学んでいます。もともとは海外大学進学を全く考えていなかったのですが、環境が変わったことで「自分の世界ってこんなに広がるんだ」と感じ、気づけば海外進学に挑戦していました。今でも、「とりあえずやってみる」を大事にしていて、大学では勉強だけでなく、生徒会やサークル、イベント運営など色々なことに挑戦しています！海外大学受験は情報も少なく、不安になることもあると思いますが、自分で一歩踏み出した経験は必ず今後の自信につながると思います。ぜひ気軽に相談してください！"},
@@ -1224,7 +1230,7 @@ function mentorCard(m, k, why){
   if(why){ const w = document.createElement("span"); w.className = "match"; w.textContent = why; d.querySelector(".tagline").prepend(w); }
   if(m.discord){ how.innerHTML = '相談するときは <span class="mention"></span> とメンションしてみてね'; how.querySelector(".mention").textContent = "@" + m.name; }
   else if(m.url){ const a = document.createElement("a"); a.href = m.url; a.target = "_blank"; a.rel = "noopener"; a.className = "more";
-    a.textContent = "RyuPassでプロフィールを見る"; how.appendChild(a); }
+    a.textContent = "プロフィールを見る"; how.appendChild(a); }
   else how.remove();
   return d;
 }
