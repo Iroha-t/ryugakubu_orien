@@ -58,7 +58,12 @@ GitHubでファイルを開き、鉛筆アイコン（Edit）で直して「Comm
 
 設定（サーバー管理者の作業）:
 
-1. Bot を作る（上の「サーバー内のID確認」の手順1〜4。権限は何も付けない。SERVER MEMBERS INTENT をオン）
+1. Bot を作る（サーバーの管理者の作業。Botは「IDの人を探す」ためだけに使い、権限は何も付けません）
+   1. [Discord Developer Portal](https://discord.com/developers/applications) で「New Application」を作る（名前例: 留学部ID確認）
+   2. 左メニュー「Bot」→「Reset Token」でトークンをコピーする（一度しか表示されないので、すぐスクリプト プロパティ `DISCORD_BOT_TOKEN` に貼る）
+   3. 同じ画面で「Privileged Gateway Intents」の **SERVER MEMBERS INTENT をオン**にして保存する（オフだと検索が 403 エラーになる）。「Public Bot」はオフにしておく
+   4. 左メニュー「OAuth2 → URL Generator」で scope は `bot` だけにチェックし、権限は何もチェックしない。出てきたURLを開いて、留学部のサーバーに招待する
+   5. Discordの設定 → 詳細設定 → 開発者モードをオンにし、サーバー名を右クリック →「サーバーIDをコピー」（`DISCORD_GUILD_ID` に使う）
 2. 歓迎チャンネルで「チャンネルの編集 → 連携サービス → ウェブフック」から Webhook を作り、URLをコピー
 3. Apps Script のスクリプト プロパティに追加: `DISCORD_BOT_TOKEN` / `DISCORD_GUILD_ID` / `DISCORD_WELCOME_WEBHOOK_URL` / `DISCORD_INTRO_CHANNEL_ID`（#自己紹介 のチャンネルID。なくても動き、その場合は文字だけ） / `RESPONSE_SHEET_ID`（回答シートのURLの `/d/` と `/edit` の間）
 4. `setupRoleTrigger` を1回実行（シートに「ロール付与済み」「通知結果」の列を足し、チェック時のトリガーを作る。権限の承認を求められます）
